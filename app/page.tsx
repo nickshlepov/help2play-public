@@ -161,8 +161,37 @@ const placeholderTones = [
   { background: "#f8fafc", accent: "#334155" },
 ];
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 8;
 const SIGNED_URL_TTL_SECONDS = 60 * 60;
+
+// Random order, fixed for the whole visit (browser tab), so the list
+// doesn't jump while a parent scrolls, opens a pair and comes back.
+const SHUFFLE_SEED_KEY = "h2p-listing-order-seed";
+
+function getVisitSeed(): string {
+  try {
+    const saved = window.sessionStorage.getItem(SHUFFLE_SEED_KEY);
+    if (saved) return saved;
+    const seed = Math.random().toString(36).slice(2);
+    window.sessionStorage.setItem(SHUFFLE_SEED_KEY, seed);
+    return seed;
+  } catch {
+    // Storage blocked: still shuffle, just not kept between pages.
+    return Math.random().toString(36).slice(2);
+  }
+}
+
+// Small stable hash (FNV-1a). Same seed + id always gives the same rank,
+// so new listings slot in without reshuffling the ones already shown.
+function rankFor(seed: string, id: string): number {
+  let hash = 2166136261;
+  const text = `${seed}:${id}`;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
 
 function CleatListings() {
   const [size, setSize] = useState("All sizes");
@@ -203,7 +232,10 @@ function CleatListings() {
         return;
       }
 
-      const rows = data ?? [];
+      const seed = getVisitSeed();
+      const rows = [...(data ?? [])].sort(
+        (a, b) => rankFor(seed, a.id) - rankFor(seed, b.id)
+      );
 
       const coverPaths = rows
         .map((item) => item.listing_photos?.[0]?.storage_path)

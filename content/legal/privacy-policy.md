@@ -145,6 +145,7 @@ We use personal information for the following purposes:
 - Receiving and reviewing user reports concerning listings, photographs, users, requests, exchanges or messages.
 - Taking proportionate moderation and account-safety actions where appropriate.
 - Troubleshooting technical problems.
+- Understanding overall, anonymous use of the website, such as visitor numbers and device types, to improve it.
 - Meeting applicable legal obligations.
 
 We do not sell personal information.
@@ -181,7 +182,7 @@ These currently include:
 - **Supabase:** database, authentication, storage and backend services.
 - **Brevo:** transactional email delivery.
 - **Google Cloud Vision:** automated safety checks of uploaded photographs.
-- **Vercel:** website hosting and scheduled maintenance tasks.
+- **Vercel:** website hosting, anonymous website usage statistics and scheduled maintenance tasks.
 
 These providers process information as necessary to perform their services.
 
@@ -263,6 +264,8 @@ Some information may need to be retained where required by law or where a legiti
 ## 10. Cookies and session information
 
 Help2Play uses authentication and session technologies necessary to maintain secure access to the platform.
+
+Help2Play uses Vercel Web Analytics to count visits. It does not use cookies and does not identify individual users.
 
 These technologies help keep users signed in and protect account functionality.
 
