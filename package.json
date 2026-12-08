@@ -1,0 +1,39 @@
+{
+  "name": "help2play",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "cleanup:listing-photos": "node --env-file=.env.local scripts/process-listing-photo-cleanup.mjs",
+    "reconcile:listing-photos": "node --env-file=.env.local scripts/reconcile-listing-photo-orphans.mjs",
+    "test:text-safety": "node --experimental-strip-types --test tests/text-safety.test.mjs"
+  },
+  "dependencies": {
+    "@2toad/profanity": "3.3.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
+    "next": "^16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.6",
+    "supabase": "3.1.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.12.2": true
+  }
+}
