@@ -4,7 +4,9 @@ Help2Play is a free, private community exchange where families pass on outgrown 
 
 This repository holds the web application: **Help2Play 1.0, Pilot 1**, live at [help2play.ca](https://help2play.ca) since December 1, 2026. It is operated by Premier Training Limited.
 
-> **Public source, not open source.** This code is published so people can see how Help2Play is built. It is proprietary and not licensed for copying, reuse or redistribution. See [LICENSE](LICENSE). This repository is a snapshot of the production code; pull requests and issues are not accepted.
+**Who built it.** Help2Play was designed and led by Nick Shlepov, from the idea and product decisions to safety rules, testing and launch. The code was built by directing AI coding agents, with every change reviewed, tested and verified on the live site.
+
+> **Public source, not open source.** This code is published so people can see how Help2Play is built. It is proprietary and not licensed for copying, reuse or redistribution. See [LICENSE](LICENSE). This repository is a snapshot of the production code; pull requests and issues are not accepted. The full development history is kept in a private repository and is available on request.
 
 ---
 
@@ -22,6 +24,7 @@ This repository holds the web application: **Help2Play 1.0, Pilot 1**, live at [
 - [Integrations](#integrations)
 - [Safety and moderation](#safety-and-moderation)
 - [Administration](#administration)
+- [How it was tested](#how-it-was-tested)
 - [Deployment](#deployment)
 - [Security](#security)
 - [Contributing](#contributing)
@@ -338,6 +341,19 @@ There are deliberately no emails for declined requests or chat messages. Emails 
 - Administrators are added by inserting the user's UUID into `help2play_admin_users` in Supabase. No migration assigns administrators.
 - Admin accounts can't be deleted through self-service.
 - `/admin/restrictions` offers **Lift restriction**, which takes effect immediately, and **Change expiry** for temporary suspensions. Both require a comment and are written to the audit log. Lifting does not restore removed listings or requests, and no "lifted" email is sent.
+
+---
+
+## How it was tested
+
+- **Independent reviews.** Review rounds covered UX, safety, security and privacy. Each finding was tagged must-fix, worth fixing or nice-to-have, and the owner decided each one.
+- **Two pre-launch test rounds** against written test reports: the UX Test Report V2, then the Round 2 Pre-Launch Test Report, which became the final specification for 1.0. All critical items were fixed before launch.
+- **Automated checks.** `npm run test:text-safety` (Node's built-in test runner) checks the contact-detail filter: numeric and spelled-out phone numbers, spoken email addresses and disguised social handles are blocked before a request is accepted and allowed after. `npm run lint` and `npm run build` run before every commit.
+- **Database changes.** Each of the 24 migrations (74 to 97) was written, run in Supabase and verified as three separate steps.
+- **End-to-end test in production** (December 1, 2026): administrator sign-in with MFA, a photo report, a message report, the urgent safety email, a temporary suspension and a permanent ban, each with its email. All worked. The 15-minute photo-cleanup job was verified running.
+- **Every deployment** is smoke-tested on the live site. Nothing is marked done without observed evidence.
+- **Incident readiness.** A personal-data breach response procedure is in place, and a dry run has been completed.
+- **Before publication**, this public snapshot was checked for keys, tokens and personal data.
 
 ---
 
